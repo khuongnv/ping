@@ -7,13 +7,14 @@
 android {
     namespace = "com.vnpt.pingtool"
     compileSdk = 35
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "com.vnpt.pingtool"
         minSdk = 28
         targetSdk = 35
-        versionCode = 23
-        versionName = "1.5.8"
+        versionCode = 24
+        versionName = "1.5.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -21,6 +22,11 @@ android {
         }
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
+        externalNativeBuild {
+            cmake {
+                arguments += listOf("-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON")
+            }
         }
     }
 
